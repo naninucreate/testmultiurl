@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン - My Web App</title>
+    <style>
+        .line-btn {
+            background-color: #06C755;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>アカウント作成 / ログイン</h1>
+    <p>LINEアカウントを使って簡単に登録できます。</p>
+    
+    <a id="login-link" class="line-btn" href="#">LINEでログイン</a>
+
+    <script>
+        const client_id = '2009668971';
+        // 開発完了後のリダイレクト先
+        const redirect_uri = encodeURIComponent('https://testmultiurl.vercel.app/api/index');
+        const state = Math.random().toString(36).substring(7);
+        
+        // メールアドレスまで取得するスコープ設定
+        const auth_url = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${client_id}&redirect_uri=${redirect_uri}&state=${state}&scope=openid%20profile%20email`;
+        
+        document.getElementById('login-link').href = auth_url;
+    </script>
+</body>
+</html>
